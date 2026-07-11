@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neel Barvaliya — DevOps &amp; Cloud Engineer</title>
+<meta name="description" content="Neel Barvaliya — CI/CD, IaC and Kubernetes systems on AWS &amp; Azure that ship themselves.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="scanlines"></div>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="#top" class="nav-brand">
+    <span class="dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></span>
+    <span class="brand-text">neel@devops<span class="brand-prompt">:~$</span></span>
+  </a>
+  <button id="navToggle" class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="nav-links" id="navLinks">
+    <a href="#stack">./stack</a>
+    <a href="#projects">./projects</a>
+    <a href="#timeline">./timeline</a>
+    <a href="#about">./about</a>
+    <a href="#contact" class="nav-contact">contact_</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="top" class="hero">
+  <div class="hero-copy">
+    <div class="hero-badge">
+      <span class="blink-dot"></span>
+      AWS · Azure · Kubernetes · Open to work
+    </div>
+    <h1 class="hero-title">
+      I turn fragile deploys<br>into <span class="hero-stamp">self‑healing</span> pipelines.
+    </h1>
+    <p class="hero-sub">
+      Neel Barvaliya — recent CS grad building CI/CD, IaC and Kubernetes systems on AWS &amp; Azure that ship themselves and page nobody at 3AM.
+    </p>
+    <div class="hero-ctas">
+      <a href="#projects" class="btn btn-primary">View Architecture →</a>
+      <a href="resume.pdf" download class="btn btn-ghost">Download Résumé ↓</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num stat-blue">99.9%</div><div class="stat-label">uptime served</div></div>
+      <div class="stat"><div class="stat-num stat-green">‑60%</div><div class="stat-label">deploy time</div></div>
+      <div class="stat"><div class="stat-num">0</div><div class="stat-label">manual steps</div></div>
+    </div>
+  </div>
+
+  <div class="hero-terminal-wrap">
+    <div class="terminal">
+      <div class="terminal-titlebar">
+        <span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span>
+        <span class="terminal-title">neel@devops-portfolio — zsh</span>
+      </div>
+      <div class="terminal-body" id="terminalBody">
+        <div class="terminal-typing" id="terminalTyping">
+          <span class="terminal-prompt-mark" id="typingMark">$</span>
+          <span id="typingText"></span><span class="cursor"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TECH STACK -->
+<section id="stack" class="section">
+  <div class="section-head">
+    <span class="pixel-icon pixel-blue"></span>
+    <h2>Tech Stack &amp; Cloud Arsenal</h2>
+  </div>
+  <p class="section-sub">// arsenal.yaml — tools I reach for, sorted by category</p>
+
+  <div class="stack-grid">
+    <div class="stack-card stack-card-aws">
+      <div class="stack-card-title stack-title-blue">☁ AWS</div>
+      <div class="chips" id="awsSkills"></div>
+    </div>
+
+    <div class="stack-card stack-card-cicd">
+      <div class="stack-card-title stack-title-green">⚙ CI/CD &amp; DevOps</div>
+      <div class="chips" id="cicdSkills"></div>
+    </div>
+
+    <div class="stack-card">
+      <div class="stack-card-title">▢ Containers</div>
+      <div class="chips" id="containerSkills"></div>
+    </div>
+
+    <div class="stack-card">
+      <div class="stack-card-title">◭ Azure</div>
+      <div class="chips" id="azureSkills"></div>
+    </div>
+
+    <div class="stack-card stack-card-iac">
+      <div class="stack-card-title stack-title-blue">▦ IaC</div>
+      <div class="chips" id="iacSkills"></div>
+    </div>
+
+    <div class="stack-card stack-card-db">
+      <div class="stack-card-title stack-title-green">▤ Databases</div>
+      <div class="chips" id="dbSkills"></div>
+    </div>
+
+    <div class="stack-card stack-card-lang">
+      <div class="stack-card-title stack-title-blue">▧ Languages &amp; OS</div>
+      <div class="chips" id="langOsSkills"></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="section section-shaded">
+  <div class="section-inner">
+    <div class="section-head">
+      <span class="pixel-icon pixel-green"></span>
+      <h2>Featured Architecture &amp; Projects</h2>
+    </div>
+    <p class="section-sub">// systems I designed, built, and put into production</p>
+
+    <!-- Project 1 -->
+    <div class="project-card">
+      <span class="corner corner-tl"></span><span class="corner corner-tr"></span>
+      <span class="corner corner-bl"></span><span class="corner corner-br"></span>
+      <div class="project-diagram project-diagram-blue" data-lightbox="assets/diagram-eks.png" data-border="right">
+        <img src="assets/diagram-eks.png" alt="EKS DevSecOps pipeline diagram" class="project-diagram-img">
+        <div class="project-diagram-tag">[ tap to view full diagram ]</div>
+        <div class="project-diagram-flow">
+          code push → jenkins<br>&nbsp;&nbsp;↳ sonarqube (sast)<br>&nbsp;&nbsp;↳ trivy (image scan)<br>&nbsp;&nbsp;↳ docker build<br>→ terraform-provisioned eks<br>→ running pod
+        </div>
+        <span class="expand-badge">⤢ expand</span>
+      </div>
+      <a class="project-body project-repo-link" href="https://github.com/NeilNeel/devsecops-cicd-pipeline-eks" target="_blank" rel="noopener">
+        <div class="project-head">
+          <h3>DevSecOps CI/CD Pipeline on AWS EKS</h3>
+          <span class="project-year">2025</span>
+        </div>
+        <div class="chips chips-blue" id="p1Stack"></div>
+        <ul class="project-list">
+          <li>End-to-end Jenkins pipeline automating build, SAST, container scan, and deploy to EKS.</li>
+          <li>Entire infra (VPC, EC2 Jenkins agent, EKS cluster) codified in Terraform.</li>
+        </ul>
+        <div class="project-stats">
+          <div class="pstat"><div class="pstat-num pstat-blue">0</div><div class="pstat-label">manual steps</div></div>
+          <div class="pstat"><div class="pstat-num pstat-green">1</div><div class="pstat-label">command infra</div></div>
+        </div>
+      </a>
+    </div>
+
+    <!-- Project 2 -->
+    <div class="project-card">
+      <span class="corner corner-tl"></span><span class="corner corner-tr"></span>
+      <span class="corner corner-bl"></span><span class="corner corner-br"></span>
+      <a class="project-body project-body-order1 project-repo-link" href="https://github.com/NeilNeel/azure-devops-cicd" target="_blank" rel="noopener">
+        <div class="project-head">
+          <h3>GitOps Deployment Pipeline on Azure AKS</h3>
+          <span class="project-year">2025</span>
+        </div>
+        <div class="chips chips-green" id="p2Stack"></div>
+        <ul class="project-list">
+          <li>ArgoCD on AKS auto-deploys every merge to main; drift detected and self-healed automatically.</li>
+          <li>Path-based CI on a self-hosted Linux agent pushes a versioned image to ACR on every commit.</li>
+        </ul>
+        <div class="project-stats">
+          <div class="pstat"><div class="pstat-num pstat-blue">auto</div><div class="pstat-label">deploy on merge</div></div>
+          <div class="pstat"><div class="pstat-num pstat-green">self‑heal</div><div class="pstat-label">drift correction</div></div>
+        </div>
+      </a>
+      <div class="project-diagram project-diagram-green project-diagram-order2" data-lightbox="assets/diagram-aks.png" data-border="left">
+        <img src="assets/diagram-aks.png" alt="AKS GitOps pipeline diagram" class="project-diagram-img">
+        <div class="project-diagram-tag">[ tap to view full diagram ]</div>
+        <div class="project-diagram-flow">
+          git commit → linux ci agent<br>&nbsp;&nbsp;↳ docker build → acr<br>→ argocd (aks)<br>&nbsp;&nbsp;↳ drift detect / self-heal<br>→ production
+        </div>
+        <span class="expand-badge">⤢ expand</span>
+      </div>
+    </div>
+
+    <!-- Project 3 -->
+    <div class="project-card project-card-light">
+      <span class="corner corner-tl corner-sm"></span><span class="corner corner-br corner-sm"></span>
+      <div class="project-thumb" data-lightbox="assets/diagram-serverless.png">
+        <img src="assets/diagram-serverless.png" alt="Serverless architecture diagram" class="project-thumb-img">
+        <span class="expand-badge expand-badge-sm">⤢</span>
+      </div>
+      <a class="project-info project-repo-link" href="https://github.com/NeilNeel/event-announcer-aws-severless" target="_blank" rel="noopener">
+        <div class="project-head project-head-sm">
+          <h3>Serverless Event Announcement System</h3>
+          <span class="project-year">2024</span>
+        </div>
+        <div class="chips chips-neutral" id="p3Stack"></div>
+        <p class="project-desc">Lambda + SNS fan-out + DynamoDB + API Gateway, all Terraform-provisioned, with CloudWatch alarms catching issues before users notice.</p>
+      </a>
+      <div class="project-stats project-stats-end">
+        <div class="pstat"><div class="pstat-num pstat-blue">10k+</div><div class="pstat-label">notifs / day</div></div>
+        <div class="pstat"><div class="pstat-num pstat-green">99.9%</div><div class="pstat-label">uptime</div></div>
+        <div class="pstat"><div class="pstat-num">‑60%</div><div class="pstat-label">deploy time</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section id="timeline" class="section section-timeline">
+  <div class="section-head">
+    <span class="pixel-icon pixel-ink"></span>
+    <h2>Experience &amp; Impact</h2>
+  </div>
+  <p class="section-sub">// framed by business outcomes, not just tasks</p>
+
+  <div class="timeline">
+    <div class="tl-item" data-fade>
+      <span class="tl-dot tl-dot-blue"></span>
+      <div class="tl-meta">
+        <span class="tl-badge tl-badge-blue">2024 — 2026</span>
+        <span class="tl-status">in progress</span>
+      </div>
+      <h3>MS Computer Science — New Jersey Institute of Technology</h3>
+      <p class="tl-place">Jersey City, NJ</p>
+    </div>
+
+    <div class="tl-item" data-fade>
+      <span class="tl-dot tl-dot-green"></span>
+      <div class="tl-meta">
+        <span class="tl-badge tl-badge-ink">2023 — 2024</span>
+      </div>
+      <h3>Software Developer — HVG Infotech Private Limited</h3>
+      <p class="tl-place">Surat, India</p>
+      <ul class="tl-list">
+        <li>Automated CI/CD with Jenkins &amp; Git, cutting manual deploy steps and release errors across three production apps.</li>
+        <li>Profiled API traffic with Python and Linux logs to cut page load time and remove redundant calls on high-usage paths.</li>
+        <li>Cleared Agile workflow bottlenecks with QA and product teams, lifting task completion and engagement.</li>
+      </ul>
+      <div class="project-stats">
+        <div class="pstat pstat-sm"><div class="pstat-num pstat-blue">‑30%</div><div class="pstat-label">page load</div></div>
+        <div class="pstat pstat-sm"><div class="pstat-num pstat-green">+25%</div><div class="pstat-label">task completion</div></div>
+        <div class="pstat pstat-sm"><div class="pstat-num">+40%</div><div class="pstat-label">user engagement</div></div>
+      </div>
+    </div>
+
+    <div class="tl-item" data-fade>
+      <span class="tl-dot tl-dot-outline"></span>
+      <div class="tl-meta">
+        <span class="tl-badge tl-badge-outline">2020 — 2023</span>
+      </div>
+      <h3>BS Computer Science — Uka Tarsadia University</h3>
+      <p class="tl-place">Bardoli, Gujarat, India</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section section-shaded">
+  <div class="section-inner">
+    <div class="section-head">
+      <span class="pixel-icon pixel-blue"></span>
+      <h2>About &amp; Leadership</h2>
+    </div>
+    <p class="section-sub">// player_2.profile</p>
+
+    <div class="about-grid">
+      <div>
+        <div class="about-id">
+          <div class="about-avatar">NB</div>
+          <div>
+            <div class="about-name">Neel Barvaliya</div>
+            <div class="about-loc">Jersey City, NJ</div>
+          </div>
+        </div>
+        <p class="about-bio">
+          I'm a DevOps &amp; cloud engineer finishing my Master's at NJIT, obsessed with turning manual, error-prone releases into pipelines that build, scan, and ship themselves. Most recently: automating a full DevSecOps flow on EKS and a self-healing GitOps setup on AKS.
+        </p>
+        <div class="volunteer-card">
+          <div class="volunteer-title">Volunteer — National Service Scheme</div>
+          <p class="volunteer-meta">Uka Tarsadia University · 2021–2023</p>
+          <ul class="volunteer-list">
+            <li>Led weekend outreach visits to local orphanages for two years, running educational and recreational sessions.</li>
+            <li>Planned community awareness campaigns, coordinating a team of student volunteers end-to-end.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div>
+        <div class="offduty-title">Player select — off duty</div>
+        <div class="offduty-grid">
+          <div class="offduty-card">
+            <span class="pixel-glyph pixel-glyph-blue" data-glyph="gaming"></span>
+            <span class="offduty-label">Gaming</span>
+          </div>
+          <div class="offduty-card">
+            <span class="pixel-glyph pixel-glyph-green" data-glyph="reading"></span>
+            <span class="offduty-label">Reading — <em>Red Rising</em></span>
+          </div>
+          <div class="offduty-card">
+            <span class="pixel-glyph pixel-glyph-ink" data-glyph="badminton"></span>
+            <span class="offduty-label">Badminton</span>
+          </div>
+          <div class="offduty-card">
+            <span class="pixel-glyph pixel-glyph-blue" data-glyph="football"></span>
+            <span class="offduty-label">Football</span>
+          </div>
+          <div class="offduty-card offduty-card-wide">
+            <span class="pixel-glyph pixel-glyph-green" data-glyph="sketching"></span>
+            <span class="offduty-label">Sketching</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section">
+  <div class="contact-card">
+    <div class="contact-status">status: available for hire</div>
+    <h2 class="contact-title">Let's build something<br>that doesn't page you at 3AM.</h2>
+    <p class="contact-info">barvaliyaneel1@gmail.com · +1‑551‑359‑9168 · Jersey City, NJ</p>
+
+    <div class="contact-ctas">
+      <button id="copyEmailBtn" class="btn btn-primary">Copy Email</button>
+      <a href="https://linkedin.com/in/neel-barvaliya" target="_blank" rel="noopener" class="btn btn-outline">LinkedIn ↗</a>
+      <a href="https://github.com/NeilNeel" target="_blank" rel="noopener" class="btn btn-outline">GitHub ↗</a>
+    </div>
+
+    <div class="resume-block">
+      <div class="resume-label">grab the résumé</div>
+      <div class="resume-links">
+        <a href="resume.pdf" download class="resume-link" data-ack="Résumé acquired (PDF)">↓ PDF</a>
+        <a href="resume.json" download class="resume-link" data-ack="Résumé acquired (JSON)">↓ JSON</a>
+        <a href="resume.md" download class="resume-link" data-ack="Résumé acquired (Markdown)">↓ Markdown</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-label">this site's own pipeline</div>
+    <div class="footer-pipeline">
+      <span class="pipe-node"><span class="pipe-dot pipe-dot-green"></span>git push</span>
+      <span class="pipe-arrow">→</span>
+      <span class="pipe-node"><span class="pipe-dot pipe-dot-blue"></span>GitHub Actions</span>
+      <span class="pipe-arrow">→</span>
+      <span class="pipe-node"><span class="pipe-dot pipe-dot-yellow"></span>Cloudflare Pages</span>
+      <span class="pipe-arrow">→</span>
+      <span class="pipe-node"><span class="pipe-dot pipe-dot-red"></span>Cloudflare DNS</span>
+      <span class="pipe-arrow">→</span>
+      <span class="pipe-node pipe-node-accent"><span class="pipe-dot pipe-dot-blink"></span>build passing</span>
+    </div>
+    <p class="footer-copy">© 2026 Neel Barvaliya — built &amp; shipped like everything else I make: automated. <a href="https://github.com/NeilNeel" target="_blank" rel="noopener">github.com/NeilNeel</a></p>
+  </div>
+</footer>
+
+<!-- ACHIEVEMENT TOAST -->
+<div id="achievement" class="achievement">
+  <span class="pixel-glyph pixel-glyph-accent" data-glyph="star"></span>
+  <div>
+    <div class="achievement-kicker">Achievement unlocked</div>
+    <div class="achievement-text" id="achievementText"></div>
+  </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" class="lightbox" hidden>
+  <img id="lightboxImg" class="lightbox-img" src="" alt="Full architecture diagram">
+  <div class="lightbox-close">✕ close</div>
+</div>
+
+<div id="repoCursor" class="repo-cursor">View<br>Repo ↗</div>
+
+<script src="script.js"></script>
+</body>
+</html>
