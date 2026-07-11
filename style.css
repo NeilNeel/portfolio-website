@@ -389,4 +389,15 @@ body {
 @media (max-width: 680px) {
   .stack-grid { grid-template-columns: repeat(2, 1fr); }
   .stack-card-aws, .stack-card-cicd, .stack-card-db, .stack-card-lang { grid-column: span 2; }
+
+  /* these grids pin a min column width (360-420px) wider than most phones,
+     which forces the whole page wider than the viewport and makes mobile
+     browsers auto-scale/letterbox everything, including the navbar */
+  .hero { grid-template-columns: 1fr; }
+  .project-card { grid-template-columns: 1fr; }
+  .about-grid { grid-template-columns: 1fr; }
+
+  .terminal-body { min-height: 200px; padding: 16px 14px; font-size: 12.5px; line-height: 1.7; }
+  .terminal-titlebar { padding: 9px 12px; }
+  .terminal-title { font-size: 11px; }
 }
